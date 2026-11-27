@@ -1,0 +1,18 @@
+.navigation-panel{margin-bottom:24px}
+.navigation-workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:24px;padding:20px}
+#nav-map{height:450px;border-radius:12px;background:#12251d}
+.navigation-controls{display:flex;flex-direction:column;gap:12px}
+.navigation-controls form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.navigation-controls label{display:block;font-size:12px;color:#9eb5ab}
+.navigation-controls input:not([type=checkbox]){display:block;width:100%;padding:10px;margin-top:6px;border:1px solid #375046;border-radius:6px;background:#0a1812;color:#e6fff0}
+.navigation-controls button{padding:10px 14px;border:1px solid #375046;border-radius:6px;background:#193d2a;color:#a8ffc4;cursor:pointer}
+.navigation-controls button:disabled{opacity:.4;cursor:default}
+.navigation-actions{display:flex;gap:10px}
+#nav-results{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto}
+#nav-results button{text-align:left}
+#nav-results button.selected{border-color:#82f9a5;background:#24593b}
+#nav-error{color:#ffc49d}
+#nav-steps{max-height:150px;overflow:auto;padding-left:22px;font-size:12px;line-height:1.8}
+.navigation-panel a{color:#82f9a5}
+.navigation-panel summary{cursor:pointer;font-size:13px;color:#9eb5ab}
+@media(max-width:800px){.navigation-workspace{grid-template-columns:1fr}#nav-map{height:340px}}

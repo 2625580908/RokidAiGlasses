@@ -1,0 +1,5 @@
+{
+  "permissions": ["INTERNET", "CAMERA", "GEOLOCATION"],
+  "pages": ["pages/index/index"],
+  "window": { "navigationBarTitleText": "实景导航" }
+}

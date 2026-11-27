@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "defaultActionId": "tof-demo",
+  "actions": [
+    {
+      "id": "tof-demo",
+      "name": "TOF UDP 模拟可视化",
+      "command": "npm run demo",
+      "cwd": ".",
+      "background": true,
+      "source": "agent",
+      "readiness": { "outputPatterns": ["Demo dashboard:"], "timeoutMs": 60000 },
+      "open": { "type": "preview", "url": "http://localhost:8787/" }
+    },
+    {
+      "id": "tof-glasses",
+      "name": "TOF 眼镜页面预览",
+      "command": "npm run dev",
+      "cwd": ".",
+      "background": true,
+      "source": "agent",
+      "readiness": { "outputPatterns": ["Preview dev server running at"], "timeoutMs": 60000 },
+      "open": { "type": "preview", "url": "http://127.0.0.1:58958/", "urlFromOutput": true }
+    }
+  ]
+}

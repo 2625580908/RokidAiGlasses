@@ -1,0 +1,10 @@
+{
+  "bind": "0.0.0.0",
+  "udpPort": 8888,
+  "httpPort": 8787,
+  "nearM": 0.2,
+  "farM": 4,
+  "staleMs": 3000,
+  "maxFps": 60,
+  "simulator": { "host": "127.0.0.1", "fps": 30 }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TOF · 实景导航</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/simulator.css"><link rel="stylesheet" href="/vendor/maplibre-gl.css"><link rel="stylesheet" href="/navigation.css"></head>
+<body>
+<main>
+  <header><div><span class="eyebrow">TOF / LIVE DEPTH</span><h1>8 × 8 深度视野</h1><p>UDP 局域网接收 · 深度单位 m</p></div><span id="state" class="badge">连接中</span></header>
+  <section class="panel navigation-panel">
+    <div class="panel-head"><span>实景导航 / 百度路线 × OpenStreetMap</span><label><input id="nav-3d" type="checkbox"> 3D 建筑</label></div>
+    <div class="navigation-workspace">
+      <div><div id="nav-map" aria-label="真实 OpenStreetMap 地图"></div><p class="hint">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · Shortbread 建筑轮廓 · 建筑高度统一估算 12 m</p><p id="nav-map-state" class="hint" role="status">地图加载中 · 默认中心仅用于浏览</p></div>
+      <div class="navigation-controls">
+        <form id="nav-search"><label>所在城市<input id="nav-city" value="北京" maxlength="100" required></label><label>目的地<input id="nav-query" placeholder="搜索地点或地址" maxlength="100" required></label><button type="submit">百度搜索</button></form>
+        <div id="nav-results"></div>
+        <p id="nav-position" class="hint">起点：等待当前定位</p><button id="nav-locate" type="button">更新当前定位</button>
+        <div class="navigation-actions"><button id="nav-route" disabled>开始步行导航</button><button id="nav-fit">查看全程</button><button id="nav-cancel">取消路线</button></div>
+        <p id="nav-error" class="hint" role="alert"></p>
+        <p id="nav-summary" class="hint">选择目的地后，路线同步至已连接的眼镜</p><ol id="nav-steps"></ol>
+        <details id="nav-key-details"><summary>百度服务端 AK 设置</summary><form id="nav-key-form"><label>AK<input id="nav-key" type="password" autocomplete="off" placeholder="仅保存在电脑服务端" required></label><button type="submit">保存 AK</button></form><p id="nav-key-state" class="hint">检查配置中</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="workspace">
+    <div class="panel view"><div class="panel-head"><span>传感器视野 / 行优先</span><span id="source">等待数据</span></div>
+      <div id="grid" role="img" aria-label="8乘8深度热力图"></div>
+      <div class="legend"><span id="near">近 0.200 m</span><div></div><span id="far">远 4.000 m</span></div>
+      <p class="hint">近处偏暖，远处偏冷；灰色 × 为无效测量。悬停或点击查看坐标。</p>
+    </div>
+    <aside>
+      <div class="panel simulator"><h2>模拟发送控制</h2>
+        <form id="simulator-form">
+          <div class="simulator-fields">
+            <label for="sim-fps">发送频率（帧/秒）<input id="sim-fps" type="number" min="1" max="60" step="1" value="30" required></label>
+            <label for="sim-frames">发送帧数<input id="sim-frames" type="number" min="0" max="1000000" step="1" value="0" required></label>
+          </div>
+          <p class="hint">模拟距离 0–4 m。帧数为 0 时持续发送；达到指定帧数后自动停止。修改设置后点击开始生效。</p>
+          <div class="simulator-actions"><button id="sim-start" type="submit" disabled>开始模拟</button><button id="sim-stop" type="button" disabled>停止发送</button></div>
+        </form>
+        <p id="sim-status" class="hint" role="status" aria-live="polite">连接中</p>
+        <p id="sim-error" class="hint" role="alert"></p>
+        <p class="hint">停止会关闭本页控制的模拟发送，电脑仍可接收真实传感器数据。</p>
+      </div>
+      <div class="panel stats"><span class="eyebrow">NEAREST / 最近距离</span><strong id="nearest">--<small> m</small></strong><div class="pairs"><div>平均距离 <b id="mean">-- m</b></div><div>最远距离 <b id="farthest">-- m</b></div><div>有效像素 <b id="valid">0 / 64</b></div><div>接收帧率 <b id="fps">0 FPS</b></div></div></div>
+      <div class="panel details"><h2>数据链路</h2><p>发送器 → UDP → 电脑 → WebSocket 接收端</p><dl><dt>UDP 接收端口</dt><dd id="port">--</dd><dt>电脑中转 IP</dt><dd id="relay-ip">--</dd><dt>当前客户端连接 IP</dt><dd id="receiver-ip">--</dd><dt>数据来源地址</dt><dd id="sender">--</dd><dt>最近接收时间</dt><dd id="updated">--</dd><dt>接收 / 拒绝数据包</dt><dd id="counts">0 / 0</dd><dt>选中像素</dt><dd id="selected">点击网格查看</dd></dl><p class="hint">客户端 IP 来自连接，不保证是眼镜自身地址；本页显示的是浏览器连接地址。</p></div>
+      <div class="actions"><button id="pause">暂停显示</button><label><input id="numbers" type="checkbox" checked> 显示数值</label></div>
+      <p class="hint">暂停仅冻结画面，UDP 仍持续接收。断流时保留上次数据并明确标记。</p>
+    </aside>
+  </section>
+</main><script src="/dashboard.js"></script><script type="module" src="/navigation.js"></script>
+</body></html>

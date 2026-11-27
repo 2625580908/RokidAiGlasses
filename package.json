@@ -1,0 +1,24 @@
+{
+  "name": "tof-udp-test",
+  "version": "1.0.0",
+  "description": "Rokid TOF 8x8 UDP 深度可视化测试",
+  "main": "app.js",
+  "scripts": {
+    "start": "node server/bridge.cjs",
+    "simulate": "node server/simulator.cjs",
+    "demo": "node scripts/demo.cjs",
+    "configure:lan": "node scripts/configure-lan.cjs",
+    "test": "node --test server/protocol.test.cjs server/integration.test.cjs server/glasses.test.cjs server/location.test.cjs server/navigation.test.cjs server/map-navigation.test.cjs server/imu.test.cjs",
+    "dev": "node scripts/aiui.cjs dev",
+    "build": "node scripts/aiui.cjs build",
+    "check": "node scripts/aiui.cjs check"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.19.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@yodaos-pkg/aix-cli": "0.13.0",
+    "@yodaos-pkg/ink": "0.20.1"
+  }
+}

@@ -1,0 +1,10 @@
+.simulator{margin-bottom:18px}
+.simulator-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.simulator-fields label{font-size:12px;color:#8ba5ad}
+.simulator-fields input{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid #416659;border-radius:8px;background:#080f13;color:#e3f5ee;font:inherit;font-size:16px}
+.simulator-actions{display:flex;gap:12px;margin-top:18px}
+.simulator-actions button{flex:1;border:1px solid #416659;border-radius:9px;padding:10px;background:#1d3930;color:#baffdd;cursor:pointer}
+.simulator-actions #sim-stop{background:#302719;border-color:#8c7041;color:#ffdb89}
+.simulator-actions button:disabled{opacity:.45;cursor:default}
+#sim-error{color:#ff9c92}
+#sim-error:empty{display:none}
